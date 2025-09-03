@@ -1,45 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory Match - Beautiful Card Game</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match - Beautiful Card Game</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <h1>Memory Match</h1>
-        
-        <div class="stats">
-            <div class="moves">Moves: <span id="moves-count">0</span></div>
-            <div class="matches">Matches: <span id="matches-count">0</span>/8</div>
-            <div class="timer">Time: <span id="time">00:00</span></div>
-        </div>
-        
-        <div class="difficulty">
-            <button id="easy-btn" class="active">Easy</button>
-            <button id="medium-btn">Medium</button>
-            <button id="hard-btn">Hard</button>
-        </div>
-        
-        <div class="cards-grid" id="cards-grid"></div>
-        
-        <div class="controls">
-            <button id="restart-btn"><i class="fas fa-redo"></i> Restart Game</button>
-            <button id="shuffle-btn"><i class="fas fa-random"></i> Shuffle Cards</button>
-        </div>
+  <!-- Welcome Page -->
+  <div class="welcome-container" id="welcome-container">
+    <h1>Welcome to Memory Match 🎮</h1>
+    <div class="welcome-buttons">
+      <button id="start-game-btn">Start Game</button>
+      <button id="rules-btn">Game Rules</button>
+    </div>
+  </div>
+
+  <!-- Game Container (hidden by default) -->
+  <div class="game-container" id="game-container" style="display:none;">
+    <h1>Memory Match</h1>
+    
+    <div class="stats">
+      <div class="moves">Moves: <span id="moves-count">0</span></div>
+      <div class="matches">Matches: <span id="matches-count">0</span>/8</div>
+      <div class="timer">Time: <span id="time">00:00</span></div>
     </div>
     
-    <div class="victory-modal" id="victory-modal">
-        <div class="modal-content">
-            <h2>Congratulations! 🎉</h2>
-            <p>You've matched all the cards in <span id="final-moves">0</span> moves!</p>
-            <p>Time: <span id="final-time">00:00</span></p>
-            <button id="play-again-btn">Play Again</button>
-        </div>
+    <div class="difficulty">
+      <button id="easy-btn" class="active">Easy</button>
+      <button id="medium-btn">Medium</button>
+      <button id="hard-btn">Hard</button>
     </div>
+    
+    <div class="cards-grid" id="cards-grid"></div>
+    
+    <div class="controls">
+      <button id="restart-btn"><i class="fas fa-redo"></i> Restart Game</button>
+      <button id="shuffle-btn"><i class="fas fa-random"></i> Shuffle Cards</button>
+    </div>
+  </div>
+  
+  <!-- Victory Modal -->
+  <div class="victory-modal" id="victory-modal">
+    <div class="modal-content">
+      <h2>Congratulations! 🎉</h2>
+      <p>You've matched all the cards in <span id="final-moves">0</span> moves!</p>
+      <p>Time: <span id="final-time">00:00</span></p>
+      <button id="play-again-btn">Play Again</button>
+    </div>
+  </div>
 
-    <script src="main.js"></script>
+  <!-- Rules Modal -->
+  <div class="rules-modal" id="rules-modal">
+    <div class="modal-content">
+      <h2>Game Rules 📜</h2>
+      <p>1. Flip two cards at a time to find a match.</p>
+      <p>2. If the cards match, they stay open.</p>
+      <p>3. If they don’t match, they flip back over.</p>
+      <p>4. Match all the pairs to win!</p>
+      <p>5. Try to use the fewest moves and time possible.</p>
+      <button id="close-rules-btn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const startBtn = document.getElementById("start-game-btn");
+    const rulesBtn = document.getElementById("rules-btn");
+    const closeRulesBtn = document.getElementById("close-rules-btn");
+    const welcomeContainer = document.getElementById("welcome-container");
+    const gameContainer = document.getElementById("game-container");
+    const rulesModal = document.getElementById("rules-modal");
+
+    // Start Game
+    startBtn.addEventListener("click", () => {
+      welcomeContainer.style.display = "none";
+      gameContainer.style.display = "block";
+    });
+
+    // Open Rules
+    rulesBtn.addEventListener("click", () => {
+      rulesModal.style.display = "flex";
+    });
+
+    // Close Rules
+    closeRulesBtn.addEventListener("click", () => {
+      rulesModal.style.display = "none";
+    });
+
+    // Close modal by clicking outside
+    window.addEventListener("click", (e) => {
+      if (e.target === rulesModal) {
+        rulesModal.style.display = "none";
+      }
+    });
+  </script>
+
+  <script src="main.js"></script>
 </body>
 </html>
