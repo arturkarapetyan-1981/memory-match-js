@@ -1,252 +1,256 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-body {
-  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-/* Welcome Screen */
-.welcome-screen {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
-
-.welcome-box {
-  background: rgba(255,255,255,0.9);
-  padding: 30px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  max-width: 400px;
-  width: 90%;
-}
-
-.welcome-box h1 {
-  color: #2c3e50;
-  margin-bottom: 20px;
-  font-size: 2rem;
-}
-
-.welcome-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-}
-
-.welcome-buttons button {
-  background: linear-gradient(to right, #e74c3c, #c0392b);
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 50px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
-.welcome-buttons button:hover {
-  transform: translateY(-3px);
-}
-
-/* Rules Modal */
-.rules-modal {
-  display: none;
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.8);
-  justify-content: center;
-  align-items: center;
-  z-index: 3000;
-}
-
-.rules-modal .modal-content {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  text-align: left;
-  max-width: 500px;
-  width: 90%;
-  box-shadow: 0 0 25px rgba(255,255,255,0.2);
-}
-
-.rules-modal h2 {
-  margin-bottom: 15px;
-  color: #2c3e50;
-}
-
-.rules-modal ul {
-  margin-left: 20px;
-  margin-bottom: 20px;
-  color: #34495e;
-}
-
-.rules-modal button {
-  background: linear-gradient(to right, #e74c3c, #c0392b);
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 50px;
-  cursor: pointer;
-}
-
-/* Game Container */
-.game-container {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  padding: 25px;
-  max-width: 900px;
-  width: 100%;
-  text-align: center;
-}
-
-h1 {
-  color: #2c3e50;
-  margin-bottom: 15px;
-  font-size: 2.2rem;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-}
-
-.stats {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  background: linear-gradient(to right, #3498db, #2c3e50);
-  color: white;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 1rem;
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.card {
-  height: 120px;
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.card-inner {
-  position: relative;
-  width: 100%; height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.6s;
-}
-
-.card.flipped .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card-front, .card-back {
-  position: absolute;
-  width: 100%; height: 100%;
-  border-radius: 12px;
-  backface-visibility: hidden;
-  display: flex; justify-content: center; align-items: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-.card-front {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  transform: rotateY(180deg);
-}
-
-.card-back {
-  background: linear-gradient(45deg, #e74c3c, #c0392b);
-  color: white;
-}
-
-.card-back::before {
-  content: "?";
-  font-size: 2rem;
-}
-
-/* Controls */
-.controls {
-  margin-top: 15px;
-}
-
-.controls button {
-  background: linear-gradient(to right, #e74c3c, #c0392b);
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 50px;
-  font-size: 1rem;
-  cursor: pointer;
-  margin: 0 6px;
-  transition: 0.3s;
-}
-
-.controls button:hover {
-  transform: translateY(-3px);
-}
-
-/* Victory Modal */
-.victory-modal {
-  display: none;
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.8);
-  justify-content: center;
-  align-items: center;
-  z-index: 4000;
-}
-
-.victory-modal .modal-content {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  text-align: center;
-  max-width: 400px;
-  width: 90%;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .cards-grid {
-    grid-template-columns: repeat(3, 1fr);
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
-  .card { height: 100px; }
-  h1 { font-size: 1.8rem; }
-}
 
-@media (max-width: 480px) {
-  .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
+  body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
   }
-  .card { height: 90px; }
-  .stats {
+
+  /* Shared Container */
+  .game-container, .welcome-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+  }
+
+  h1 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Welcome page */
+  .welcome-buttons {
+    display: flex;
     flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .welcome-buttons button {
+    background: linear-gradient(to right, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .welcome-buttons button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #3498db, #2c3e50);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .card {
+    height: 150px;
+    perspective: 1000px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); }
+
+  .card-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .card.matched .card-front {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    box-shadow: 0 0 15px rgba(46,204,113,0.6);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  .card-front {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    transform: rotateY(180deg);
+  }
+  .card-back {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: #fff;
+  }
+  .card-back::before { content: "?"; font-size: 2.5rem; }
+
+  .controls {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .controls button {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .controls button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  }
+
+  .victory-modal, .rules-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+
+  .modal-content button {
+    background: linear-gradient(to right, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+
+  .difficulty {
+    margin: 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
+  }
+  .difficulty button {
+    background: linear-gradient(to right, #3498db, #2980b9);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    border: none;
     font-size: 0.9rem;
   }
-  h1 { font-size: 1.5rem; }
+  .difficulty button.active {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    box-shadow: 0 0 10px rgba(231,76,60,0.5);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    .card { height: 120px; }
+    h1 { font-size: 2rem; }
+  }
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { height: 100px; }
+    h1 { font-size: 1.6rem; }
+    .stats { flex-direction: column; align-items: center; font-size: 1rem; }
+  }
+  @media (max-width: 340px) {
+    .card { height: 90px; }
+    .cards-grid { gap: 8px; }
+    .controls button, .difficulty button { font-size: 0.8rem; padding: 8px 12px; }
+  }
+
+  #fullscreen-btn{
+   position: absolute;
+   right:0;
+   top:0;
+   margin: 10px 10px 0 0;
+   cursor:pointer;
 }
 
+.fullscreen-btn {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 50%;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
 
+  .fullscreen-btn svg {
+    width: 28px;
+    height: 28px;
+    color: white;
+  }
+
+  .fullscreen-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .fullscreen-btn:active {
+    transform: scale(0.95);
+  }

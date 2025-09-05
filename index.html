@@ -5,229 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Memory Match - Beautiful Card Game</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    /* Shared Container */
-    .game-container, .welcome-container {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      padding: 25px;
-      max-width: 900px;
-      width: 100%;
-      text-align: center;
-    }
-
-    h1 {
-      color: #2c3e50;
-      margin-bottom: 15px;
-      font-size: 2.5rem;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Welcome page */
-    .welcome-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    .welcome-buttons button {
-      background: linear-gradient(to right, #3498db, #2980b9);
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .welcome-buttons button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-    }
-
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-      background: linear-gradient(to right, #3498db, #2c3e50);
-      color: white;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-
-    .card {
-      height: 150px;
-      perspective: 1000px;
-      cursor: pointer;
-      transition: transform 0.3s;
-    }
-    .card:hover { transform: translateY(-5px); }
-
-    .card-inner {
-      position: relative;
-      width: 100%; height: 100%;
-      text-align: center;
-      transition: transform 0.6s;
-      transform-style: preserve-3d;
-    }
-
-    .card.flipped .card-inner { transform: rotateY(180deg); }
-    .card.matched .card-front {
-      background: linear-gradient(135deg, #2ecc71, #27ae60);
-      box-shadow: 0 0 15px rgba(46,204,113,0.6);
-    }
-
-    .card-front, .card-back {
-      position: absolute;
-      width: 100%; height: 100%;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: bold;
-      font-size: 2rem;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-
-    .card-front {
-      background: linear-gradient(135deg, #3498db, #2980b9);
-      color: white;
-      transform: rotateY(180deg);
-    }
-    .card-back {
-      background: linear-gradient(45deg, #e74c3c, #c0392b);
-      color: #fff;
-    }
-    .card-back::before { content: "?"; font-size: 2.5rem; }
-
-    .controls {
-      margin-top: 15px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .controls button {
-      background: linear-gradient(to right, #e74c3c, #c0392b);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 50px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .controls button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-    }
-
-    .victory-modal, .rules-modal {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.8);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      padding: 20px;
-    }
-
-    .modal-content {
-      background: white;
-      padding: 25px;
-      border-radius: 15px;
-      text-align: center;
-      max-width: 500px;
-      width: 100%;
-    }
-
-    .modal-content h2 {
-      color: #2c3e50;
-      margin-bottom: 15px;
-    }
-
-    .modal-content button {
-      background: linear-gradient(to right, #3498db, #2980b9);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 50px;
-      cursor: pointer;
-      margin-top: 15px;
-    }
-
-    .difficulty {
-      margin: 15px 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .difficulty button {
-      background: linear-gradient(to right, #3498db, #2980b9);
-      color: white;
-      padding: 8px 15px;
-      border-radius: 50px;
-      border: none;
-      font-size: 0.9rem;
-    }
-    .difficulty button.active {
-      background: linear-gradient(to right, #e74c3c, #c0392b);
-      box-shadow: 0 0 10px rgba(231,76,60,0.5);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .cards-grid { grid-template-columns: repeat(3, 1fr); }
-      .card { height: 120px; }
-      h1 { font-size: 2rem; }
-    }
-    @media (max-width: 480px) {
-      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .card { height: 100px; }
-      h1 { font-size: 1.6rem; }
-      .stats { flex-direction: column; align-items: center; font-size: 1rem; }
-    }
-    @media (max-width: 340px) {
-      .card { height: 90px; }
-      .cards-grid { gap: 8px; }
-      .controls button, .difficulty button { font-size: 0.8rem; padding: 8px 12px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Welcome Page -->
@@ -287,6 +65,20 @@
       <button id="close-rules-btn">Close</button>
     </div>
   </div>
+
+  <button id="fullscreen-btn" aria-label="Fullscreen" 
+        class="fullscreen-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" 
+          viewBox="0 0 24 24" 
+          fill="none" stroke="currentColor" 
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Corners pointing outward (fullscreen icon) -->
+        <path d="M4 9V5a1 1 0 0 1 1-1h4"/>
+        <path d="M20 9V5a1 1 0 0 0-1-1h-4"/>
+        <path d="M4 15v4a1 1 0 0 0 1 1h4"/>
+        <path d="M20 15v4a1 1 0 0 1-1 1h-4"/>
+      </svg>
+  </button>
 
   <script>
     // Elements
